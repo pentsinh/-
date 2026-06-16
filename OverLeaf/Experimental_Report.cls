@@ -50,22 +50,42 @@
 %
 \RequirePackage{fontspec}
 
-% 英文字体：使用 TeX Live 自带字体，避免依赖本机安装
-\setmainfont{TeX Gyre Termes}
-\setsansfont{TeX Gyre Heros}
-\setmonofont{TeX Gyre Cursor}
+% 英文字体：Liberation 系列（Times New Roman / Arial / Courier 替代品）
+\setmainfont{Liberation Serif}[
+    BoldFont       = Liberation Serif Bold,
+    ItalicFont     = Liberation Serif Italic,
+    BoldItalicFont = Liberation Serif Bold Italic
+]
 
-% 中文字体：使用 Windows 常见字体，避免依赖额外安装的 Noto 字体
-\setCJKmainfont{SimSun}
-\setCJKsansfont{SimHei}
-\setCJKmonofont{SimSun}
+\setsansfont{Liberation Sans}[
+    BoldFont       = Liberation Sans Bold,
+    ItalicFont     = Liberation Sans Italic,
+    BoldItalicFont = Liberation Sans Bold Italic
+]
+
+\setmonofont{Liberation Mono}[
+    BoldFont       = Liberation Mono Bold,
+    ItalicFont     = Liberation Mono Italic,
+    BoldItalicFont = Liberation Mono Bold Italic
+]
+
+% 中文字体：思源宋体 + 思源黑体 + 文泉驿等宽
+\setCJKmainfont{Noto Serif CJK SC}[
+    BoldFont = Noto Serif CJK SC Bold
+]
+
+\setCJKsansfont{Noto Sans CJK SC}[
+    BoldFont = Noto Sans CJK SC Bold
+]
+
+\setCJKmonofont{WenQuanYi Micro Hei Mono}
 
 % 定义字体族（用于 \songti \heiti 等命令）
-\setCJKfamilyfont{zhsong}{SimSun}
-\setCJKfamilyfont{zhhei}{SimHei}
+\setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
+\setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
 
 
-% 兼容性：定义华文中宋命令（使用 SimSun 替代）
+% 兼容性：定义华文中宋命令（使用 Noto Serif CJK SC 替代）
 \newcommand{\huawenzhongsong}{\CJKfamily{zhsong}}
 
 % 确保默认使用宋体
@@ -92,7 +112,7 @@
 %设置页眉样式
 \newcommand{\headstyle}{
 	\fancyhead[C]{\textcolor[RGB]{0,0,0}{\kaishu \zihao{5} 华 \enspace
-    中 \enspace 科 \enspace 技 \enspace 大 \enspace 学 \enspace 人 \enspace 工 \enspace 智 \enspace 能 \enspace 与 \enspace 自 \enspace 动 \enspace 化 \enspace 学 \enspace 院\enspace 课 \enspace
+    中 \enspace 科 \enspace 技 \enspace 大 \enspace 学 \enspace 计 \enspace 算 \enspace 机 \enspace 科 \enspace 学 \enspace 与 \enspace 技 \enspace 术 \enspace 学 \enspace 院\enspace 课 \enspace
     程 \enspace 设 \enspace 计 \enspace 报 \enspace 告}}
   \def\headrule{{\if@fancyplain\let\headrulewidth\plainheadrulewidth\fi
 	  \vspace*{2mm}
@@ -436,13 +456,11 @@
 \def \@classnum {}
 \def \@stunum {}
 \def \@instructor {}
-\def \@score {}
 \newcommand{\school}[1]{\def \@school {#1}}
 \newcommand{\name}[1]{\def \@name {#1}}
 \newcommand{\classnum}[1]{\def \@classnum {#1}}
 \newcommand{\stunum}[1]{\def \@stunum {#1}}
 \newcommand{\instructor}[1]{\def \@instructor {#1}}
-\newcommand{\score}[1]{\def \@score {#1}}
 
 %设置maketitle的参数解析
 \newcommand{\arg@maketitle}[2]{
@@ -484,36 +502,30 @@
 		\begin{center}
 			\vspace*{2em}
 			\includegraphics[height=1.61cm]{\HGP@titlecolor}\\
-			\vspace*{4em}
-			{\zihao{-0} \fangsong \bfseries 人~工~智~能~导~论~实~验~报~告}\\
+			\vspace*{2em}
+			{\zihao{-0} \fangsong \bfseries 课~程~实~验~报~告}\\
 			\vspace{4em}
 			\hspace{-2em} %% 放下更长的标题, 1em=16px
-			% \zihao{2} \heiti \bfseries{题目：} \underline{\zihao{2} \songti \bfseries \@title}\\ %%g改论文题目字号
-			\zihao{2} \songti \bfseries \@title
+			\zihao{2} \heiti \bfseries{题目：} \underline{\zihao{2} \songti \bfseries \@title}\\ %%g改论文题目字号
 			\vspace{5em}
 			{\zihao{3} \huawenzhongsong
 				\renewcommand\arraystretch{1.5}
 				\begin{tabular}{lc}
-					% \makebox[4em][s]{课程名称} &
-					% \underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@name}} \\
-					\makebox[4em][s]{姓 \hfill 名} &
-					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@author}} \\
+					\makebox[4em][s]{课程名称} &
+					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@name}} \\
+					\makebox[4em][s]{专业班级} &
+					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@classnum}} \\
 					\makebox[4em][s]{学 \hfill 号} &
 					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@stunum}} \\
-					\makebox[4em][s]{班 \hfill 级} &
-					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@classnum}} \\										
-					\makebox[4em][s]{任课教师} &
+					\makebox[4em][s]{姓 \hfill 名} &
+					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@author}} \\
+					\makebox[4em][s]{指导教师} &
 					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@instructor}} \\
-					\makebox[4em][s]{成 \hfill 绩} &
-					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@score}} \\	
-					\makebox[4em][s]{时 \hfill 间} &
-					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@date}} \\	
-					\makebox[4em][s]{专 \hfill 业} &
-					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@school}} \\										
-														
+					\makebox[4em][s]{报告日期} &
+					\underline{\makebox[\HGP@titlelength]{\HGP@titlelinefont\@date}} \\										
 			\end{tabular}}\\
 			\vspace{2em}
-			% {\zihao{3} \huawenzhongsong \@school}\\
+			{\zihao{3} \huawenzhongsong \@school}\\
 		\end{center}
 	\end{titlepage}
 }

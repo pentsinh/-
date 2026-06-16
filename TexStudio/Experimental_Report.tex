@@ -1,0 +1,293 @@
+\documentclass[supercite]{Experimental_Report}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable} % 导言区添加
+\usepackage{caption}   % 可选：用于 caption 样式控制
+% --- 字体设置 ---
+\usepackage{fontspec}
+\usepackage[heading=true]{ctex}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+
+
+% ✅ 加载 sourcecodepro，它会自动设置 \ttfamily
+\usepackage{sourcecodepro}
+
+\setCJKmainfont{华文中宋}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{SimSun}
+
+% --- 代码样式 ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\footnotesize\ttfamily, % 现在 \ttfamily = Source Code Pro
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\definecolor{keywordblue}{RGB}{0, 82, 165}      % 深蓝（VS Code 默认）
+\definecolor{keywordteal}{RGB}{0, 120, 120}     % 青蓝（JetBrains 风）
+\definecolor{keywordorange}{RGB}{220, 80, 20}   % 橙红（Clion 高亮色）
+
+\lstdefinestyle{mystylecpp}{
+    style=mystyle,
+    language=C++,
+    morekeywords={int, bool, string, vector, cin, cout, endl, auto, return, using, namespace, include, define, struct, class, public, private, protected, const, static, inline},
+    keywordstyle=\color{keywordblue}\bfseries,   % ← 换成深蓝+加粗，清晰又专业！
+    commentstyle=\color{codegreen!70!black}\itshape, % 稍加深绿，避免过亮
+    stringstyle=\color{codepurple!80!red},       % 偏红紫，更醒目
+    % 避免中文注释换行断裂
+    extendedchars=true,
+    literate={。}{{。}}1 {，}{{，}}1 {；}{{；}}1 {：}{{：}}1
+}
+
+\lstdefinestyle{mystylepy}{
+    style=mystyle,
+    language=Python,
+    morekeywords={def, class, import, from, as, if, elif, else, for, while, try, except, finally, with, return, yield, lambda, pass, break, continue, and, or, not, in, is, True, False, None, global, nonlocal, raise, del, assert, print, range, len, list, dict, tuple, set, str, int, float, bool, type, super, self},
+    keywordstyle=\color{keywordblue}\bfseries,
+    commentstyle=\color{codegreen!70!black}\itshape,
+    stringstyle=\color{codepurple!80!red},
+    extendedchars=true,
+    literate={。}{{。}}1 {，}{{，}}1 {；}{{；}}1 {：}{{：}}1
+}
+
+
+\title{}
+\author{潘庆航}
+\name{程序设计综合课程设计}
+\school{自动化}
+\classnum{自动化2406}
+\stunum{U202414225}
+%\costunum{U202115631、U202115631}
+\instructor{郑定富} % 该系列实验报告模板有华科大计院教师陈加忠制作
+\date{2026年春季学期}
+
+\usepackage{algorithm, multirow}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{framed}
+\usepackage{mathtools}
+\usepackage{subcaption}
+\usepackage{xltxtra} %提供了针对XeTeX的改进并且加入了XeTeX的LOGO, 自动调用xunicode宏包(提供Unicode字符宏)
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage{tikzscale}
+\usepackage{pgfplots}
+%\usepackage{enumerate}
+\usetikzlibrary{positioning}
+\pgfplotsset{compat=1.16}
+
+\newcommand{\cfig}[3]{
+  \begin{figure}[htb]
+    \centering
+    \includegraphics[width=#2\textwidth]{images/#1.tikz}
+    \caption{#3}
+    \label{fig:#1}
+  \end{figure}
+}
+
+\newcommand{\sfig}[3]{
+  \begin{subfigure}[b]{#2\textwidth}
+    \includegraphics[width=\textwidth]{images/#1.tikz}
+    \caption{#3}
+    \label{fig:#1}
+  \end{subfigure}
+}
+
+\newcommand{\xfig}[3]{
+  \begin{figure}[htb]
+    \centering
+    #3
+    \caption{#2}
+    \label{fig:#1}
+  \end{figure}
+}
+
+\newcommand{\rfig}[1]{\autoref{fig:#1}}
+\newcommand{\ralg}[1]{\autoref{alg:#1}}
+\newcommand{\rthm}[1]{\autoref{thm:#1}}
+\newcommand{\rlem}[1]{\autoref{lem:#1}}
+\newcommand{\reqn}[1]{\autoref{eqn:#1}}
+\newcommand{\rtbl}[1]{\autoref{tbl:#1}}
+
+\algnewcommand\Null{\textsc{null }}
+\algnewcommand\algorithmicinput{\textbf{Input:}}
+\algnewcommand\Input{\item[\algorithmicinput]}
+\algnewcommand\algorithmicoutput{\textbf{Output:}}
+\algnewcommand\Output{\item[\algorithmicoutput]}
+\algnewcommand\algorithmicbreak{\textbf{break}}
+\algnewcommand\Break{\algorithmicbreak}
+\algnewcommand\algorithmiccontinue{\textbf{continue}}
+\algnewcommand\Continue{\algorithmiccontinue}
+\algnewcommand{\LeftCom}[1]{\State $\triangleright$ #1}
+
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}{引理}[section]
+
+\colorlet{shadecolor}{black!15}
+
+\theoremstyle{definition}
+\newtheorem{alg}{算法}[section]
+
+\def\thmautorefname~#1\null{定理~#1~\null}
+\def\lemautorefname~#1\null{引理~#1~\null}
+\def\algautorefname~#1\null{算法~#1~\null}
+
+\begin{document}
+
+\maketitle
+\clearpage
+
+\pagenumbering{Roman}
+
+\tableofcontents[level=2]
+
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{引言}
+
+\subsection{课题背景与意义}
+
+布尔可满足性问题（Boolean Satisfiability Problem, SAT）是判定一个给定布尔公式是否存在一组变量赋值使其为真的经典计算问题。作为历史上\textbf{首个被证明为 NP-完全的问题}，SAT 不仅在计算复杂性理论中具有奠基性地位，更在工程实践中展现出强大的应用价值 —— 从硬件电路验证、软件模型检测，到人工智能规划、组合优化与密码分析，SAT 求解技术已成为支撑现代形式化方法的核心引擎。
+
+
+\begin{itemize}
+    \item \textbf{启发式策略优化}：如 VSIDS、CHB、LEB 等动态评分机制，用于指导变量与值的选择，显著影响搜索效率；
+    \item \textbf{冲突分析与子句管理}：改进冲突子句学习质量、引入子句删除与活性评估机制，避免内存膨胀与无效学习；
+    \item \textbf{并行与分布式求解}：设计确定性或竞争式并行架构，在多核/集群环境下加速求解；
+    \item \textbf{领域专用求解器}：针对硬件验证、软件分析、AI 规划等场景，定制预处理、编码与求解策略，提升领域内表现。
+\end{itemize}
+
+总体而言，国际研究更侧重通用求解器底层机制的突破，而国内研究则在轻量化实现、教学实践与特定应用集成方面展现出特色优势。本设计在继承经典框架的基础上，尝试在数据结构与启发式策略层面进行针对性优化，兼具学术训练价值与工程实践意义。
+
+\subsection{课程设计的主要研究工作}
+
+本设计要求基于 DPLL 算法框架，自主实现一个高效、可扩展的 SAT 求解器，支持对中小规模 CNF 算例的正确求解与性能评估，并集成实际应用模块。系统需精心设计变元、文字、子句及公式等核心元素的物理存储结构（禁止使用 C++ STL 容器如 vector），确保底层可控性与性能可分析性。具体功能要求如下：
+
+\begin{enumerate}
+	\item \textbf{输入输出模块}：支持命令行参数配置；读取标准 DIMACS CNF 格式文件；输出 SAT/UNSAT 判定结果及满足赋值，并支持结果保存至文件。
+	
+	\item \textbf{公式解析与结构验证}：解析 CNF 文件并构建内部数据结构（如十字链表）；提供子句逐行输出功能，便于人工比对原始输入，确保解析过程正确无误。
+	
+	\item \textbf{DPLL 核心实现}：完整实现 DPLL 算法流程，包括单位传播、纯文字规则、递归回溯等机制；数据结构需自行实现，禁用 C++ 标准容器类库。
+	
+	\item \textbf{性能计时模块}：利用高精度计时函数记录 DPLL 主求解阶段耗时（单位：毫秒），并作为输出信息的一部分。
+	
+	\item \textbf{性能优化与量化评估}：在存储结构或分支变量选择策略（参考文献 [1--3]）等至少一个方向进行针对性优化；需在相同基准算例上对比优化前后执行时间，并按如下公式计算优化率：
+	\[
+	\text{优化率} = \frac{t - t_o}{t} \times 100\%,
+	\]
+	其中 $t$ 为基准（未优化）版本执行时间，$t_o$ 为优化后版本执行时间。优化结果需明确量化并附测试数据。
+	
+	\item \textbf{应用集成——\%-Sudoku 游戏求解}：将百分号数独（\%-Sudoku）问题编码为 SAT 实例并集成至求解器；支持用户输入初始谜面，自动求解并输出完整解盘；提供基础交互功能（如命令行输入、答案校验），实现“可玩性”。
+\end{enumerate}
+
+本设计不仅是一次对经典算法的复现，更是一次从零构建复杂系统、理解性能瓶颈、实施针对性优化、并实现跨领域应用迁移的综合性工程实践，对提升算法实现能力、系统设计思维与问题建模素养具有重要意义。
+
+\newpage
+
+\section{系统需求分析与总体设计}
+
+\subsection{系统需求分析}
+
+本系统旨在设计并实现一个基于 DPLL 算法框架的高效 SAT 求解器，针对中小规模 CNF 算例完成求解任务，输出满足赋值或不可满足判定，并精确统计求解耗时。系统需精心设计变元、文字、子句及公式等核心数据结构的物理存储方案（采用\textbf{十字链表结构}），确保高效访问与动态维护。系统须完整支持以下功能：
+
+\begin{enumerate}
+	\item \textbf{输入输出功能}：支持命令行参数配置；可读取标准 DIMACS CNF 格式文件；输出求解结果（SAT/UNSAT + 满足赋值）至控制台，并支持结果持久化保存至文本文件。
+	
+	\item \textbf{公式解析与结构验证}：解析 CNF 文件并构建基于\textbf{十字链表}的内部公式表示；提供结构遍历与子句逐行输出功能，便于人工比对原始输入，验证解析过程的正确性。
+	
+	\item \textbf{DPLL 求解引擎}：完整实现 DPLL 算法核心流程，包括单位传播、纯文字消除、递归回溯等机制，确保逻辑完备性与算法正确性。
+	
+	\item \textbf{性能计时模块}：利用高精度计时函数记录 DPLL 主求解阶段耗时（单位：毫秒），并将执行时间作为标准输出信息。
+	
+	\item \textbf{性能优化与量化评估}：在存储结构或分支变量选择策略等至少一个维度进行针对性优化；需在相同基准算例上对比优化前后执行时间，并按如下公式计算优化率：
+	\[
+	\text{优化率} = \frac{t - t_o}{t} \times 100\%,
+	\]
+	其中 $t$ 为基准（未优化）版本执行时间，$t_o$ 为优化后版本执行时间。优化结果需明确量化并附测试数据。
+	
+	\item \textbf{应用集成——\%-Sudoku 游戏求解}：将百分号数独（\%-Sudoku）问题编码为 SAT 实例并集成至求解器；支持用户输入初始谜面，自动求解并输出完整解盘；提供基础交互功能，如答案输入与即时校验，增强“可玩性”与用户体验。
+\end{enumerate}
+
+\noindent 系统整体处理流程遵循“输入 → 解析 → 构建 → 求解 → 输出 → 应用”的线性架构，各模块职责清晰、接口明确，便于测试与扩展。
+
+\subsection{系统总体设计}
+
+本系统采用模块化架构设计，主要由以下六大功能模块构成：
+
+
+\begin{lstlisting}[
+	caption={P2678 跳石头},
+	label=lst:jumpstone,
+	style=mystylecpp,   % ← 关键！指定 C++ 高亮
+	numbers=left,       % 可保留（你原配置已有）
+]
+	#include <bits/stdc++.h>
+	using namespace std;
+	int L,M,N;
+	vector<int> rock(50004); //岩石位置
+	int check(int mid); //函数声明
+	int main(){
+		cin >> L >> N >> M;
+		//起点到终点的距离，起点和终点之间的岩石数，以及组委会至多移走的岩石数
+		rock[0] = 0; //起点
+		rock[N + 1] = L; //终点
+		for(int i = 1; i <= N; i++){
+			cin >> rock[i]; //输入岩石位置
+		}
+		int left = 1, right = L; //二分查找的左右边界
+		int mid;
+		while(left <= right){
+			mid = (left + right) / 2; //取中间值
+			if(check(mid) <= M){ //如果移除的岩石数小于等于组委会移走的岩石数,说明mid可以变大
+				left = mid + 1; //缩小左边界
+			}else{//如果移除的岩石数大于组委会移走的岩石数,说明mid可以变小
+				right = mid - 1; //缩小右边界
+			}
+		}
+		cout << right << endl; //输出结果
+		return 0;
+	}
+	int check(int mid){
+		vector<int> rocks = rock; //复制岩石位置
+		int result = 0;
+		for (int i = 0; i <= N; i++){
+			if (rocks[i + 1] - rocks[i] < mid){ //距离比mid小，说明要移除后者
+				result++;
+				rocks[i+1] = rocks[i];
+			}
+		}
+		return result; //返回移除的岩石数
+	}
+\end{lstlisting}
+
+\end{document}

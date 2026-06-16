@@ -11,17 +11,17 @@
 % --- 字体设置 ---
 \usepackage{fontspec}
 \usepackage[heading=true]{ctex}
-\setmainfont{TeX Gyre Termes}
-\setsansfont{TeX Gyre Heros}
-\setmonofont{TeX Gyre Cursor}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
 
 
 % ✅ 加载 sourcecodepro，它会自动设置 \ttfamily
 \usepackage{sourcecodepro}
 
-\setCJKmainfont{SimSun}
-\setCJKsansfont{SimHei}
-\setCJKmonofont{SimSun}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{WenQuanYi Micro Hei Mono}
 
 % --- 代码样式 ---
 \definecolor{codegreen}{rgb}{0,0.6,0}
@@ -49,32 +49,16 @@
 }
 \lstset{style=mystyle}
 
-\definecolor{keywordblue}{RGB}{0, 82, 165}      % 深蓝（VS Code 默认）
-\definecolor{keywordteal}{RGB}{0, 120, 120}     % 青蓝（JetBrains 风）
-\definecolor{keywordorange}{RGB}{220, 80, 20}   % 橙红（Clion 高亮色）
 
-\lstdefinestyle{mystylecpp}{
-    style=mystyle,
-    language=C++,
-    morekeywords={int, bool, string, vector, cin, cout, endl, auto, return, using, namespace, include, define, struct, class, public, private, protected, const, static, inline},
-    keywordstyle=\color{keywordblue}\bfseries,   % ← 换成深蓝+加粗，清晰又专业！
-    commentstyle=\color{codegreen!70!black}\itshape, % 稍加深绿，避免过亮
-    stringstyle=\color{codepurple!80!red},       % 偏红紫，更醒目
-    % 避免中文注释换行断裂
-    extendedchars=true,
-    literate={。}{{。}}1 {，}{{，}}1 {；}{{；}}1 {：}{{：}}1
-}
-
-
-\title{}
+\title{基于SAT的百分号数独游戏求解程序}
 \author{}
 \name{程序设计综合课程设计}
-\school{人工智能与自动化学院}
-\classnum{自动化2406}
+\school{计算机科学与技术学院}
+\classnum{}
 \stunum{}
 %\costunum{U202115631、U202115631}
 \instructor{} % 该系列实验报告模板有华科大计院教师陈加忠制作
-\date{2026年春季学期}
+\date{2025年9月16日}
 
 \usepackage{algorithm, multirow}
 \usepackage{algpseudocode}
@@ -232,51 +216,5 @@
 \subsection{系统总体设计}
 
 本系统采用模块化架构设计，主要由以下六大功能模块构成：
-
-
-\begin{lstlisting}[
-	caption={P2678 跳石头},
-	label=lst:jumpstone,
-	style=mystylecpp,   % ← 关键！指定 C++ 高亮
-	numbers=left,       % 可保留（你原配置已有）
-]
-	#include <bits/stdc++.h>
-	using namespace std;
-	int L,M,N;
-	vector<int> rock(50004); //岩石位置
-	int check(int mid); //函数声明
-	int main(){
-		cin >> L >> N >> M;
-		//起点到终点的距离，起点和终点之间的岩石数，以及组委会至多移走的岩石数
-		rock[0] = 0; //起点
-		rock[N + 1] = L; //终点
-		for(int i = 1; i <= N; i++){
-			cin >> rock[i]; //输入岩石位置
-		}
-		int left = 1, right = L; //二分查找的左右边界
-		int mid;
-		while(left <= right){
-			mid = (left + right) / 2; //取中间值
-			if(check(mid) <= M){ //如果移除的岩石数小于等于组委会移走的岩石数,说明mid可以变大
-				left = mid + 1; //缩小左边界
-			}else{//如果移除的岩石数大于组委会移走的岩石数,说明mid可以变小
-				right = mid - 1; //缩小右边界
-			}
-		}
-		cout << right << endl; //输出结果
-		return 0;
-	}
-	int check(int mid){
-		vector<int> rocks = rock; //复制岩石位置
-		int result = 0;
-		for (int i = 0; i <= N; i++){
-			if (rocks[i + 1] - rocks[i] < mid){ //距离比mid小，说明要移除后者
-				result++;
-				rocks[i+1] = rocks[i];
-			}
-		}
-		return result; //返回移除的岩石数
-	}
-\end{lstlisting}
 
 \end{document}
